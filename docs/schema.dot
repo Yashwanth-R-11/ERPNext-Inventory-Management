@@ -1,0 +1,33 @@
+digraph ERPNext {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.3",ranksep="0.6",label="ERPNext - core relational model (selected fields)",labelloc=t,fontsize=22,fontname="Helvetica"];
+ node [shape=record,style=filled,fillcolor="#eaf4f5",fontname="Helvetica",fontsize=11,color="#39828c"];
+ edge [fontname="Helvetica",fontsize=9,color="#526473"];
+ Company [label="{Company|name (PK)}"];
+ Supplier [label="{Supplier|name (PK)}"];
+ Customer [label="{Customer|name (PK)}"];
+ Warehouse [label="{Warehouse|name (PK)|company (Link)}"];
+ Item [label="{Item|name / item_code (PK)|item_group (Link)|brand (Link)}"];
+ PO [label="{Purchase Order|name (PK)|supplier (Link)|company (Link)}"];
+ POI [label="{Purchase Order Item|name (PK)|parent (PO)|item_code (Link)}"];
+ PR [label="{Purchase Receipt|name (PK)|supplier (Link)}"];
+ PRI [label="{Purchase Receipt Item|name (PK)|parent (PR)|purchase_order (Link)|purchase_order_item (Link)|warehouse (Link)}"];
+ PI [label="{Purchase Invoice|name (PK)|supplier (Link)}"];
+ PII [label="{Purchase Invoice Item|name (PK)|parent (PI)|purchase_receipt (Link)|pr_detail (Link)}"];
+ SO [label="{Sales Order|name (PK)|customer (Link)|company (Link)}"];
+ SOI [label="{Sales Order Item|name (PK)|parent (SO)|item_code (Link)}"];
+ DN [label="{Delivery Note|name (PK)|customer (Link)}"];
+ DNI [label="{Delivery Note Item|name (PK)|parent (DN)|against_sales_order (Link)|so_detail (Link)|warehouse (Link)}"];
+ SI [label="{Sales Invoice|name (PK)|customer (Link)}"];
+ SII [label="{Sales Invoice Item|name (PK)|parent (SI)|delivery_note (Link)|dn_detail (Link)}"];
+ PE [label="{Payment Entry|name (PK)|party_type / party (Dynamic Link)}"];
+ PER [label="{Payment Entry Reference|name (PK)|parent (PE)|reference_doctype / reference_name|allocated_amount}"];
+ Company -> Warehouse [label="1:N"];
+ Supplier -> PO [label="1:N"]; Customer -> SO [label="1:N"];
+ PO -> POI [label="1:N"];PR -> PRI [label="1:N"];PI -> PII [label="1:N"];
+ SO -> SOI [label="1:N"];DN -> DNI [label="1:N"];SI -> SII [label="1:N"];
+ POI -> PRI [label="source row"];PRI -> PII [label="source row"];
+ SOI -> DNI [label="source row"];DNI -> SII [label="source row"];
+ Item -> POI [label="1:N"];Item -> SOI [label="1:N"];
+ Warehouse -> PRI [style=dashed];Warehouse -> DNI [style=dashed];
+ PE -> PER [label="1:N"];PI -> PER [label="dynamic reference",style=dashed];SI -> PER [label="dynamic reference",style=dashed];
+}

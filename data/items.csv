@@ -1,0 +1,11 @@
+item_code,item_name,item_group,brand,stock_uom,purchase_rate,sales_rate
+NOVA-MOUSE,Wireless Optical Mouse,Peripherals,Apex,Nos,350,599
+NOVA-KEYBOARD,Compact USB Keyboard,Peripherals,Apex,Nos,550,899
+NOVA-HEADSET,Office USB Headset,Peripherals,Apex,Nos,900,1399
+NOVA-WEBCAM,Full HD Webcam,Peripherals,Apex,Nos,1600,2399
+NOVA-SSD,Portable SSD 500GB,Storage,Bluechip,Nos,2800,3799
+NOVA-USB,USB Flash Drive 64GB,Storage,Bluechip,Nos,300,499
+NOVA-HUB,USB-C Multiport Hub,Peripherals,CircuitBridge,Nos,1100,1699
+NOVA-MONITOR,24 Inch Office Monitor,Displays,Delta,Nos,6800,8999
+NOVA-ROUTER,Dual Band WiFi Router,Networking,Everlink,Nos,1500,2299
+NOVA-CABLE,HDMI Cable 2 Metre,Peripherals,CircuitBridge,Nos,180,349

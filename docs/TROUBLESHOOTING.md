@@ -1,0 +1,15 @@
+# Troubleshooting
+- `docker` not recognized: install Docker Desktop and reopen the terminal. `docker info` must succeed.
+- Cannot connect to Docker: launch Docker Desktop, wait for Engine running, ensure Linux containers and WSL 2 are enabled. Follow Docker's official Windows guide if virtualization is disabled.
+- Port 8080 in use: change the compose frontend mapping to `127.0.0.1:8081:8080`, open localhost:8081, and change 8080 in scripts/run.ps1. Do not change the internal port.
+- Image pull denied, timeout or disk full: check internet/Docker sign-in if required/free space, then rerun START. Do not delete volumes to fix a network failure.
+- 502 or site not ready: run `docker compose ps -a`, `docker compose logs --tail 100 create-site` and `docker compose logs --tail 100 backend`. The create-site container should exit with code 0, not stay running indefinitely. Rerun `docker compose up -d` after fixing the reported problem.
+- Setup incomplete: finish the first-run wizard in the browser. Company must be Nova Electronics Hub / NEH / INR with the accounting period including November 2026.
+- Team validation fails: edit data/team.csv, not a copy inside the ZIP. Supply every member's actual SRN.
+- Loader fails: preserve the exact error and share it for diagnosis. Completed cycles are committed; the failing cycle rolls back. Re-running will skip previously submitted references. Do not manually cancel seeded records and then rerun: cancelled/draft references intentionally stop the loader.
+- Custom settings can change tax/pricing: this loader is designed for a fresh dedicated demo. Do not point it at an existing business instance. VERIFY detects total discrepancies.
+- Dashboard empty: refresh; check submitted documents, company and EBS reference filters. Search Dashboard and choose EBS Executive Overview. Number Cards and Dashboard Charts are normal built-in records and can be edited in the UI.
+- Negative stock/backdated ledger message: confirm purchased quantity in Nova Main Store and dates; let ERPNext finish background reposting. Do not bypass stock validation.
+- Permission error copying outputs: `docker compose exec -T backend ls -l ebs_project/outputs`; keep the extracted folder writable and outside a protected Windows directory.
+- PDF rebuilding only: install Python 3, then `python -m pip install -r requirements-docs.txt` and `python scripts/build_pdfs.py`. No host Python is needed for Docker or loading.
+- STOP preserves volumes. BACKUP copies standard ERPNext backups to outputs/backups. Never use prune-volume commands to troubleshoot this project.

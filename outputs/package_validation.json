@@ -1,0 +1,24 @@
+{
+  "static_checks": "passed",
+  "checks": [
+    "build_pdfs.py Python syntax OK",
+    "seed.py Python syntax OK",
+    "runner.py Python syntax OK",
+    "verify.py Python syntax OK",
+    "Compose YAML parsed; 11 services; localhost-only browser port",
+    "customers: 10 rows",
+    "suppliers: 5 rows",
+    "items: 10 rows",
+    "warehouses: 2 rows",
+    "item_groups: 4 rows",
+    "brands: 5 rows",
+    "transaction_plan: 10 rows",
+    "Expected arithmetic reconciles: revenue 306825, purchases 409270, stock 120 units",
+    "EBS24CS-P01_PENDING_ERPNext.pdf: 21 pages, text extraction OK",
+    "EBS24CS-P02_PENDING_AsterFlow.pdf: 6 pages, text extraction OK"
+  ],
+  "erpnext_runtime": "NOT RUN - Docker unavailable in preparation environment",
+  "windows_powershell_runtime": "NOT RUN - Windows/PowerShell unavailable",
+  "evidence": "Real screenshots pending",
+  "team": "SRNs and other team members pending"
+}
